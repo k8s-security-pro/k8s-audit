@@ -11,8 +11,8 @@ Every check must be:
 - **Read-only.** A check must never mutate the cluster. We only ever `get`/`list`.
 - **High-signal.** It should catch a real, common misconfiguration — not a stylistic nit.
   If a well-run cluster trips it constantly with no security consequence, it's noise.
-- **Mapped to a domain.** Tie it to one of the nine domains of the
-  [k8s-security.pro 50-point checklist](https://k8s-security.pro) and give it a `#N` id.
+- **Mapped to a domain.** Put it under one of the existing domains (Pod Security,
+  Network, RBAC, Cluster Hardening, Supply Chain) and give it the next free `#N` id.
 - **Correctly severity-rated.** `FAIL` = exploitable / audit-blocking, `WARN` = should-fix
   / needs-review, `PASS` = clean.
 

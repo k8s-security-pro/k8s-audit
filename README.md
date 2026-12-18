@@ -16,12 +16,10 @@ It's read-only, sends nothing anywhere, and needs no install beyond a shell.
 Everything in Kubernetes security is technically "free" — CIS Benchmark, kube-bench,
 Kubescape, Trivy. But those tools flag *hundreds* of items and leave you to figure out
 which ones matter and how to fix them. `k8s-audit` is the opinionated 30-second first
-pass: ~16 checks that catch the most common real-world exposures, each mapped to
-a specific item in the [k8s-security.pro 50-point checklist](https://k8s-security.pro).
+pass: 16 checks that catch the most common real-world exposures, each with a short
+`#N` id and a severity you can gate CI on.
 
-It's built and maintained by the team behind **[k8s-security.pro](https://k8s-security.pro)** —
-a production hardening kit (50-point audit, 25 YAML templates, Helm chart, Kustomize
-overlays, CIS & SOC2 mappings). This repo is the free, open-source front door to it.
+It's a complete tool on its own: MIT-licensed, no paid edition, no feature held back.
 
 ## Install
 
@@ -72,7 +70,7 @@ a privileged container or an unprotected namespace (full example in
     ./k8s-audit.sh
 ```
 
-## What it checks (16 of 50)
+## What it checks
 
 | # | Domain | Check |
 |---|--------|-------|
@@ -106,13 +104,10 @@ then writes a prioritized fix plan with YAML, mapped to CIS, SOC 2 and ISO 27001
 
 ## Going deeper
 
-`k8s-audit` deliberately stops at the high-signal dozen. For the complete picture:
-
-- **The full 50-point audit + copy-paste remediation YAML, Helm chart, Kustomize
-  overlays, and CIS/SOC2 compliance mappings → [k8s-security.pro](https://k8s-security.pro)**
-- Deeper CIS/NSA scanning → [kube-bench](https://github.com/aquasecurity/kube-bench),
-  [Kubescape](https://github.com/kubescape/kubescape), [Trivy](https://github.com/aquasecurity/trivy)
-  (if these are on your `PATH`, `k8s-audit` points you at the right command).
+`k8s-audit` deliberately stops at a short list of high-signal checks. For full CIS/NSA
+coverage, use [kube-bench](https://github.com/aquasecurity/kube-bench),
+[Kubescape](https://github.com/kubescape/kubescape) or [Trivy](https://github.com/aquasecurity/trivy).
+If any of them is on your `PATH`, `k8s-audit` prints the right command at the end of the run.
 
 ## Contributing
 
@@ -121,6 +116,11 @@ only, read-only, and mapped to a checklist domain). New to the project? Look for
 [`good first issue`](https://github.com/k8s-security-pro/k8s-audit/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 label — each one is a small, self-contained check with the jq filter sketched out for you.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how a check is structured.
+
+## Maintainers
+
+Maintained by [K8s Security Pro](https://k8s-security.pro). The tool and everything in
+this repo stay MIT-licensed and free.
 
 ## License
 
